@@ -1,0 +1,160 @@
+/* reconhecimento.css — página de reconhecimento (independente do resto do site) */
+
+:root {
+    --azul-escuro: #171658;
+    --cinza: #d9d9d9;
+    --azul: #3a36c9;          /* azul dos títulos e do botão LOGIN (ajuste aqui se quiser outro tom) */
+    --azul-hover: #2c28a3;
+    --texto: #000000;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: #ffffff;
+    color: var(--texto);
+    line-height: 1.4;
+}
+
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho { background: var(--azul-escuro); }
+
+.navegacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding: 12px 40px;
+}
+
+.logo-link { display: inline-flex; }
+.logo { display: block; height: 64px; width: auto; border-radius: 50%; }
+
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 40px;
+}
+
+.links { color: #ffffff; text-decoration: none; font-size: 1.25rem; font-weight: 400; }
+.links:hover { text-decoration: underline; }
+
+.links-login {
+    display: inline-block;
+    background: var(--azul);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 14px 44px;
+    border-radius: 999px;
+}
+.links-login:hover { background: var(--azul-hover); }
+
+/* ---------- Conteúdo ---------- */
+.principal { padding: 36px 5vw 60px; max-width: 1500px; margin: 0 auto; }
+
+.topo { text-align: center; margin-bottom: 32px; }
+.topo h1 { margin: 0 0 4px; color: var(--azul-escuro); font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; text-transform: uppercase; }
+.topo p { margin: 0; font-size: clamp(1rem, 1.8vw, 1.4rem); }
+
+.area {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 4vw;
+    align-items: start;
+}
+
+/* Câmera */
+.palco {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--cinza);
+    border-radius: 32px;
+    overflow: hidden;
+}
+.palco video, .palco canvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);    /* espelho só visual; o MediaPipe recebe a imagem normal */
+}
+.palco-aviso {
+    position: absolute; inset: 0; margin: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 700;
+}
+.palco-aviso[hidden] { display: none; }
+
+.controles { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+
+.botao {
+    font: inherit; font-weight: 700; cursor: pointer;
+    background: var(--azul-escuro); color: #ffffff;
+    border: 2px solid var(--azul-escuro); border-radius: 999px;
+    padding: 12px 32px;
+}
+.botao:hover:not(:disabled) { background: var(--azul); border-color: var(--azul); }
+.botao:disabled { opacity: 0.55; cursor: not-allowed; }
+.botao-claro { background: var(--cinza); color: var(--azul-escuro); border-color: var(--cinza); }
+.botao-claro:hover:not(:disabled) { background: #c4c4c4; border-color: #c4c4c4; color: var(--azul-escuro); }
+
+/* Cartões cinza */
+.coluna-lateral { display: grid; gap: 28px; }
+
+.cartao { background: var(--cinza); border-radius: 32px; padding: 20px 28px; }
+.cartao h2 { margin: 0 0 6px; color: var(--azul); font-size: clamp(1.1rem, 2vw, 1.6rem); font-weight: 700; text-transform: uppercase; }
+.cartao p { margin: 0; font-size: clamp(1rem, 1.5vw, 1.25rem); }
+.cartao.largo { margin-top: 28px; }
+
+.dicas { margin: 0; padding-left: 28px; font-size: clamp(1rem, 1.5vw, 1.25rem); }
+
+/* Resultado */
+.resultado { text-align: center; }
+.palavra { font-size: clamp(2rem, 5vw, 3.4rem) !important; font-weight: 700; color: var(--azul-escuro); min-height: 1.3em; text-transform: capitalize; overflow-wrap: anywhere; }
+.barra { height: 12px; background: #ffffff; border-radius: 999px; overflow: hidden; margin: 6px 0; }
+.barra-preenchida { height: 100%; width: 0; background: var(--azul); transition: width 0.2s; }
+.confianca { font-size: 1rem !important; }
+
+/* Status, sinais, técnico */
+.status { font-weight: 500; }
+
+.lista-sinais { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: #ffffff; color: var(--azul-escuro); padding: 4px 16px; border-radius: 999px; font-size: 1rem; }
+
+.tecnico summary { cursor: pointer; color: var(--azul); font-weight: 700; text-transform: uppercase; font-size: clamp(1.1rem, 2vw, 1.6rem); }
+.grade-tecnica { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+.grade-tecnica div { background: #ffffff; border-radius: 16px; padding: 10px 16px; }
+.grade-tecnica dt { font-size: 0.8rem; }
+.grade-tecnica dd { margin: 2px 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.subtitulo { font-size: 0.95rem !important; margin-bottom: 4px !important; }
+.top3 { margin: 0; padding-left: 28px; }
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 900px) {
+    .area { grid-template-columns: 1fr; gap: 24px; }
+    .navegacao { padding: 12px 20px; justify-content: center; }
+    .links { font-size: 1.05rem; }
+    .links-login { padding: 10px 28px; }
+}
+
+.status.erro { color: #b00020; font-weight: 700; }
+
+.ajuste { margin: 12px 0; }
+.ajuste input[type=range] { width: 100%; max-width: 420px; display: block; margin: 8px 0; }
+
+/* ---------- Página de coleta ---------- */
+.campo { display: block; width: 100%; font: inherit; padding: 10px 14px; margin: 4px 0 12px; border: 2px solid var(--azul-escuro); border-radius: 16px; background: #fff; }
+.aviso-grande { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(3rem, 10vw, 7rem); font-weight: 700; color: #fff; text-shadow: 0 0 12px #000; pointer-events: none; }
+.aviso-grande[hidden] { display: none; }
+.barra.grande { height: 18px; margin-top: 14px; background: var(--cinza); }
+label { font-weight: 600; }

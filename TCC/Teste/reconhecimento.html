@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reconhecimento de sinais em Libras pela câmera, com texto e voz.">
+    <title>Reconhecer sinais | Conecta Libras</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="reconhecimento.css">
+
+    <!-- Bibliotecas com versão fixa. O defer mantém a ordem: TensorFlow.js, MediaPipe, nosso código. -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic@0.5.1675471629/holistic.js" crossorigin="anonymous" defer></script>
+    <script src="JS_reconhecimento.js" defer></script>
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <nav class="navegacao" aria-label="Principal">
+            <a href="index.html" class="logo-link" aria-label="Conecta Libras, página inicial">
+                <img class="logo" src="logo.png" alt="Conecta Libras" width="64" height="64">
+            </a>
+
+            <ul class="list">
+                <li><a class="links" href="index.html#sobre-nos">SOBRE NÓS</a></li>
+                <li><a class="links" href="dicionario.html">DICIONÁRIO</a></li>
+                <li><a class="links-login" href="login.html">LOGIN</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="principal">
+
+        <section class="topo">
+            <h1>Reconhecer sinais em Libras</h1>
+            <p>Faça um sinal diante da câmera e veja a palavra na tela. Também dá para ouvi-la em voz alta.</p>
+        </section>
+
+        <div class="area">
+
+            <section class="coluna-camera" aria-label="Câmera">
+                <div class="palco" id="palco">
+                    <video id="video" playsinline muted></video>
+                    <canvas id="canvas"></canvas>
+                    <p class="palco-aviso" id="palcoAviso">Câmera</p>
+                </div>
+
+                <div class="controles">
+                    <button type="button" class="botao" id="btnCamera" disabled>Carregando…</button>
+                    <button type="button" class="botao botao-claro" id="btnVoz" aria-pressed="true">Voz ligada</button>
+                </div>
+            </section>
+
+            <div class="coluna-lateral">
+
+                <section class="cartao resultado" aria-label="Sinal reconhecido">
+                    <h2>Sinal reconhecido</h2>
+                    <p class="palavra" id="palavra" aria-live="polite">—</p>
+                    <div class="barra"><div class="barra-preenchida" id="barraConfianca"></div></div>
+                    <p class="confianca" id="confianca">Confiança: —</p>
+                    <p class="confianca" id="palpite">Palpite bruto: —</p>
+                </section>
+
+                <section class="cartao" aria-label="Dicas">
+                    <h2>Dicas para funcionar melhor</h2>
+                    <ul class="dicas">
+                        <li>Fique a cerca de 1 metro da câmera, com cabeça, ombros e mãos visíveis.</li>
+                        <li>Use boa iluminação, com a luz na sua frente (não atrás de você).</li>
+                        <li>Faça o sinal uma vez, com calma, e depois baixe as mãos.</li>
+                        <li>Veja abaixo a lista de sinais que o sistema conhece.</li>
+                    </ul>
+                </section>
+
+                <section class="cartao" aria-label="Privacidade">
+                    <h2>Privacidade</h2>
+                    <p>O vídeo é processado no seu próprio aparelho. Nenhuma imagem é enviada para a internet.</p>
+                </section>
+
+            </div>
+        </div>
+
+        <section class="cartao largo" aria-label="Status">
+            <h2>Status</h2>
+            <p class="status" id="status" role="status">Carregando o modelo…</p>
+        </section>
+
+        <section class="cartao largo" aria-label="Sinais reconhecidos pelo sistema">
+            <h2>Sinais que o sistema reconhece <span id="contadorSinais"></span></h2>
+            <ul class="lista-sinais" id="listaSinais">
+                <li class="chip">Aparecem depois que o modelo carregar.</li>
+            </ul>
+        </section>
+
+        <details class="cartao largo tecnico">
+            <summary>Informações técnicas (para testes)</summary>
+            <dl class="grade-tecnica">
+                <div><dt>Processamento</dt><dd id="tecBackend">—</dd></div>
+                <div><dt>Quadros por segundo</dt><dd id="tecFps">—</dd></div>
+                <div><dt>Quadros com mão (de 30)</dt><dd id="tecMaos">—</dd></div>
+                <div><dt>Voz em português</dt><dd id="tecVoz">—</dd></div>
+            </dl>
+            <div class="ajuste">
+                <label for="rangeVel">Duração de uma sequência (velocidade): <strong id="valorVel">2.5 s</strong></label>
+                <input type="range" id="rangeVel" min="0.5" max="6" step="0.1" value="2.5">
+                <p class="subtitulo">Menor = o site "lê" o gesto mais rápido. Maior = mais devagar.</p>
+                <button type="button" class="botao botao-claro" id="btnBaixar">Baixar últimos 30 quadros (.json)</button>
+            </div>
+            <p class="subtitulo">Três palpites mais prováveis agora</p>
+            <ol class="top3" id="top3">
+                <li>—</li>
+            </ol>
+        </details>
+
+        <noscript>
+            <p class="status">Este recurso precisa de JavaScript ativado no navegador.</p>
+        </noscript>
+
+    </main>
+
+</body>
+</html>
