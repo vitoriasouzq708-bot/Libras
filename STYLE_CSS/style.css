@@ -1,0 +1,1035 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* ==================================================
+   1. VARIÁVEIS E CONFIGURAÇÕES GERAIS
+================================================== */
+
+:root {
+    --cor--primaria: #f0f0f0;
+    --cor--segundaria: #171658;
+    --cor--tercearia: #ffffff;
+    --cor--quartenaria: #3533cb;
+    --cor--quintenaria: #d9d9d9;
+
+    --azul-claro: #55c8ff;
+    --azul-destaque: #7185ff;
+    --texto-secundario: rgba(255, 255, 255, 0.75);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', Arial, sans-serif;
+    color: var(--cor--segundaria);
+    background-color: var(--cor--primaria);
+}
+
+
+/* ==================================================
+   2. CABEÇALHO E MENU DE NAVEGAÇÃO
+================================================== */
+
+.cabecalho {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    background: var(--cor--segundaria);
+}
+
+.navegacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+    width: 100%;
+    max-width: 1500px;
+    min-height: 100px;
+    margin: auto;
+    padding: 15px 45px;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo {
+    display: block;
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.list {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 3.5vw, 55px);
+    list-style: none;
+}
+
+.links {
+    position: relative;
+    color: var(--cor--tercearia);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    transition: color 0.3s ease;
+}
+
+.links:hover {
+    color: #9eafff;
+}
+
+.links::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: var(--azul-claro);
+    transition: width 0.3s ease;
+}
+
+.links:hover::after {
+    width: 100%;
+}
+
+/* Botão de login */
+
+.links-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 30px;
+
+    border-radius: 50px;
+    color: var(--cor--tercearia);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+
+    background-color: var(--cor--quartenaria);
+    box-shadow: 0 5px 20px rgba(53, 51, 203, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.links-login:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(53, 51, 203, 0.45);
+}
+
+
+/* ==================================================
+   3. PÁGINA INICIAL — ÁREA PRINCIPAL (HERO)
+================================================== */
+
+.principal {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: max(650px, calc(100svh - 100px));
+    overflow: hidden;
+    padding: 70px 35px;
+
+    background:
+        radial-gradient(
+            circle at 75% 45%,
+            rgba(53, 51, 203, 0.23),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 15% 90%,
+            rgba(0, 120, 180, 0.12),
+            transparent 35%
+        ),
+        var(--cor--segundaria);
+}
+
+/* Iluminação suave no fundo */
+
+.principal::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 10%;
+    right: 10%;
+
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+
+    background: rgba(64, 67, 220, 0.10);
+    filter: blur(90px);
+    pointer-events: none;
+}
+
+/* Organização do texto e dos personagens */
+
+.hero-conteudo {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 40px;
+
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.hero-texto {
+    max-width: 650px;
+    animation: aparecerTexto 0.9s ease both;
+}
+
+/* Pequeno selo acima do título */
+
+.hero-selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 25px;
+    padding: 9px 16px;
+
+    color: #b8dfff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.hero-selo::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #36c8ff;
+    box-shadow: 0 0 12px #36c8ff;
+}
+
+/* Título principal */
+
+.hero-titulo {
+    margin-bottom: 25px;
+    color: var(--cor--tercearia);
+
+    font-size: clamp(2.7rem, 4.2vw, 4.2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -2px;
+}
+
+.hero-titulo span {
+    color: var(--azul-destaque);
+    background: linear-gradient(90deg, #ffffff, #7a9cff, #39c5ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Texto de apresentação */
+
+.hero-descricao {
+    max-width: 520px;
+    margin-bottom: 18px;
+
+    color: var(--texto-secundario);
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+/* Boas-vindas */
+
+.boas-vindas {
+    margin-bottom: 30px;
+    color: var(--cor--tercearia);
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+
+/* ==================================================
+   4. BOTÕES DA ÁREA PRINCIPAL
+================================================== */
+
+.hero-acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.btn-primario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 15px 25px;
+    border-radius: 12px;
+
+    color: var(--cor--tercearia);
+    background: linear-gradient(110deg, #087eaa, #3533cb, #526cff);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    box-shadow: 0 8px 25px rgba(53, 51, 203, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-primario span {
+    font-size: 1.3rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-primario:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(53, 51, 203, 0.45);
+}
+
+.btn-primario:hover span {
+    transform: translateX(5px);
+}
+
+.btn-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+
+    color: var(--cor--tercearia);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-secundario:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--cor--tercearia);
+}
+
+
+/* ==================================================
+   5. PERSONAGENS E IMAGEM DE PROPAGANDA
+================================================== */
+
+.hero-imagem {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+
+    animation: aparecerImagem 1.1s ease both;
+}
+
+.img__propaganda {
+    position: relative;
+    z-index: 2;
+
+    display: block;
+    width: 100%;
+    max-width: 570px;
+    height: auto;
+    object-fit: contain;
+
+    filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.22));
+    animation: flutuarPersonagens 5s ease-in-out infinite;
+}
+
+/* Brilho atrás dos personagens */
+
+.imagem-brilho {
+    position: absolute;
+    z-index: 1;
+    width: 75%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(70, 89, 255, 0.32),
+        rgba(53, 51, 203, 0.10) 50%,
+        transparent 72%
+    );
+
+    filter: blur(15px);
+}
+
+
+/* ==================================================
+   6. BALÕES DECORATIVOS — CANTOS INFERIORES
+================================================== */
+
+.balao {
+    position: absolute;
+    z-index: 0;
+
+    height: auto;
+    opacity: 0.95;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Balão do canto inferior esquerdo */
+
+.balao--esquerda {
+    left: -25px;
+    bottom: -15px;
+    width: clamp(180px, 21vw, 270px);
+
+    animation: flutuarBalao 7s ease-in-out infinite;
+}
+
+/* Balão do canto inferior direito */
+
+.balao--direita {
+    right: -25px;
+    bottom: -15px;
+    width: clamp(320px, 21vw, 270px);
+
+    animation: flutuarBalao 8s ease-in-out infinite reverse;
+}
+
+
+/* ==================================================
+   7. ANIMAÇÕES
+================================================== */
+
+@keyframes aparecerTexto {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes aparecerImagem {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flutuarPersonagens {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-13px);
+    }
+}
+
+@keyframes flutuarBalao {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* ==================================================
+   8. SEÇÃO SOBRE NÓS / NOSSA EQUIPE
+================================================== */
+
+.sobre-nos {
+    width: 100%;
+    padding: 80px 20px;
+    background-color: #f5f6fa;
+}
+
+.sobre-nos h2 {
+    margin-bottom: 50px;
+    color: var(--cor--segundaria);
+    text-align: center;
+    font-size: 2.7rem;
+    font-weight: 600;
+}
+
+.carousel {
+    position: relative;
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.6s ease;
+}
+
+/* Cartões da equipe */
+
+.card {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+
+    min-width: 100%;
+    min-height: 370px;
+    padding: 50px 70px;
+
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Fotos dos integrantes */
+
+.img__card {
+    flex-shrink: 0;
+
+    width: 200px;
+    height: 200px;
+
+    border: 5px solid var(--cor--segundaria);
+    border-radius: 50%;
+
+    background-color: #f0f0f0;
+    object-fit: cover;
+    object-position: center 18%;
+}
+
+/* Texto dos cartões */
+
+.conteudo__card {
+    flex: 1;
+}
+
+.conteudo__card h3 {
+    margin-bottom: 5px;
+    color: var(--cor--segundaria);
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.cargo {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--cor--quartenaria);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.conteudo__card p {
+    color: #555555;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* Botões do carrossel */
+
+.btn {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    border: none;
+    border-radius: 50%;
+
+    color: var(--cor--segundaria);
+    background-color: #ffffff;
+    font-size: 22px;
+
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn:hover {
+    color: #ffffff;
+    background-color: var(--cor--segundaria);
+}
+
+.prev {
+    left: 15px;
+}
+
+.next {
+    right: 15px;
+}
+
+/* Indicadores do carrossel */
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background-color: #bfc1c9;
+    cursor: pointer;
+}
+
+.dot.active {
+    background-color: var(--cor--segundaria);
+}
+
+
+/* ==================================================
+   9. SEÇÃO DE SERVIÇOS
+================================================== */
+
+.servicos {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 90px 60px;
+
+    color: var(--cor--tercearia);
+    background-color: var(--cor--segundaria);
+}
+
+.servicos h2 {
+    margin-bottom: 80px;
+
+    color: var(--cor--tercearia);
+    text-align: center;
+    text-transform: uppercase;
+
+    font-size: 2.8rem;
+    font-weight: 500;
+
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 12px;
+}
+
+.servicos-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+
+    width: 100%;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.servicos-container > div {
+    width: 260px;
+    text-align: center;
+}
+
+.servicos-container span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 125px;
+    height: 125px;
+    margin: 0 auto 25px;
+
+    border-radius: 50%;
+    background-color: var(--cor--primaria);
+}
+
+.servicos-container span img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+.preco--acessivel > img,
+.impactos > img {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 25px;
+    object-fit: contain;
+}
+
+.servicos-container h4 {
+    min-height: 90px;
+    margin-bottom: 20px;
+
+    color: var(--cor--tercearia);
+    font-size: 1.7rem;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.servicos-container p {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1rem;
+    line-height: 1.75;
+    text-align: left;
+}
+
+/* Textos decorativos laterais */
+
+.nome__Logo-Lateral-esquerda {
+    position: absolute;
+    top: 50%;
+    left: -220px;
+    transform: translateY(-50%) rotate(-90deg);
+
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 4rem;
+    font-weight: 200;
+    letter-spacing: 2px;
+    opacity: 0.18;
+    white-space: nowrap;
+}
+
+.nome__Logo-Lateral-direita {
+    position: absolute;
+    top: 50%;
+    right: -220px;
+    transform: translateY(-50%) rotate(90deg);
+
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 4rem;
+    font-weight: 200;
+    letter-spacing: 2px;
+    opacity: 0.18;
+    white-space: nowrap;
+}
+
+
+/* ==================================================
+   10. RESPONSIVIDADE — TABLETS E TELAS MÉDIAS
+================================================== */
+
+@media (max-width: 1200px) {
+    .list {
+        gap: 2.5rem;
+    }
+
+    .servicos-container {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 60px;
+    }
+
+    .servicos-container > div {
+        width: 42%;
+        max-width: 350px;
+    }
+
+    .nome__Logo-Lateral-esquerda,
+    .nome__Logo-Lateral-direita {
+        display: none;
+    }
+}
+
+@media (max-width: 950px) {
+    .navegacao {
+        padding: 20px 25px;
+        gap: 20px;
+    }
+
+    .list {
+        gap: 20px;
+    }
+
+    .principal {
+        min-height: auto;
+        padding: 80px 30px;
+    }
+
+    .hero-conteudo {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        text-align: center;
+    }
+
+    .hero-texto {
+        margin: auto;
+    }
+
+    .hero-descricao {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .hero-selo {
+        justify-content: center;
+    }
+
+    .hero-acoes {
+        justify-content: center;
+    }
+
+    .hero-imagem {
+        width: 100%;
+        max-width: 480px;
+        margin: auto;
+    }
+
+    .balao--esquerda,
+    .balao--direita {
+        width: 170px;
+        bottom: -10px;
+    }
+
+    .sobre-nos {
+        padding: 70px 15px 80px;
+    }
+
+    .sobre-nos h2 {
+        margin-bottom: 40px;
+        font-size: 2.4rem;
+    }
+
+    .carousel {
+        width: 100%;
+    }
+
+    .card {
+        min-height: auto;
+        flex-direction: column;
+        gap: 30px;
+        padding: 45px 35px;
+        text-align: center;
+    }
+
+    .img__card {
+        width: 170px;
+        height: 170px;
+    }
+
+    .conteudo__card h3 {
+        font-size: 1.8rem;
+    }
+
+    .conteudo__card p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .btn {
+        display: none;
+    }
+}
+
+
+/* ==================================================
+   11. RESPONSIVIDADE — CELULARES
+================================================== */
+
+@media (max-width: 768px) {
+    .servicos {
+        padding: 70px 25px;
+    }
+
+    .servicos h2 {
+        margin-bottom: 55px;
+        font-size: 2.1rem;
+    }
+
+    .servicos-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 55px;
+    }
+
+    .servicos-container > div {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .servicos-container h4 {
+        min-height: auto;
+    }
+
+    .servicos-container p {
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Menu */
+
+    .navegacao {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 15px;
+    }
+
+    .logo {
+        width: 58px;
+        height: 58px;
+    }
+
+    .list {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px 20px;
+    }
+
+    .links {
+        font-size: 0.85rem;
+    }
+
+    .links-login {
+        padding: 9px 20px;
+        font-size: 0.85rem;
+    }
+
+    /* Área principal */
+
+    .principal {
+        min-height: auto;
+        padding: 65px 20px 50px;
+    }
+
+    .hero-titulo {
+        font-size: clamp(2.2rem, 9vw, 3rem);
+        letter-spacing: -1.2px;
+    }
+
+    .hero-descricao {
+        font-size: 0.95rem;
+    }
+
+    .boas-vindas {
+        font-size: 1.05rem;
+    }
+
+    .hero-acoes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-primario,
+    .btn-secundario {
+        width: 100%;
+    }
+
+    .hero-imagem {
+        width: 100%;
+        max-width: 370px;
+    }
+
+    /* Balões nos cantos inferiores */
+
+    .balao--esquerda,
+    .balao--direita {
+        width: 115px;
+        bottom: -5px;
+        opacity: 0.75;
+    }
+
+    /* Nossa equipe */
+
+    .sobre-nos {
+        padding: 55px 12px 65px;
+    }
+
+    .sobre-nos h2 {
+        margin-bottom: 35px;
+        font-size: 2rem;
+    }
+
+    .card {
+        padding: 40px 25px;
+        border-radius: 18px;
+    }
+
+    .img__card {
+        width: 150px;
+        height: 150px;
+    }
+
+    .conteudo__card h3 {
+        font-size: 1.7rem;
+    }
+
+    .cargo {
+        font-size: 0.9rem;
+    }
+
+    .conteudo__card p {
+        font-size: 0.95rem;
+        line-height: 1.65;
+    }
+
+    /* Serviços */
+
+    .servicos {
+        padding: 55px 20px;
+    }
+
+    .servicos h2 {
+        font-size: 1.8rem;
+    }
+
+    .servicos-container h4 {
+        font-size: 1.5rem;
+    }
+
+    .servicos-container p {
+        font-size: 0.95rem;
+    }
+}
+
+
+/* ==================================================
+   12. ACESSIBILIDADE — REDUZIR MOVIMENTOS
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}

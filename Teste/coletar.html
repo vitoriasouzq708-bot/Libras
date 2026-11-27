@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coletar sinais | Conecta Libras</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="reconhecimento.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic@0.5.1675471629/holistic.js" crossorigin="anonymous" defer></script>
+    <script src="JS_coletar.js" defer></script>
+</head>
+
+<body>
+    <header class="cabecalho">
+        <nav class="navegacao" aria-label="Principal">
+            <a href="reconhecimento.html" class="logo-link" aria-label="Voltar ao reconhecimento">
+                <img class="logo" src="logo.png" alt="Conecta Libras" width="64" height="64">
+            </a>
+            <ul class="list">
+                <li><a class="links" href="reconhecimento.html">RECONHECIMENTO</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="principal">
+        <section class="topo">
+            <h1>Coletar sinais pelo navegador</h1>
+            <p>Use esta página para gravar os sinais com a mesma câmera e o mesmo processamento do reconhecimento.</p>
+        </section>
+
+        <div class="area">
+            <section class="coluna-camera" aria-label="Câmera">
+                <div class="palco" id="palco">
+                    <video id="video" playsinline muted></video>
+                    <canvas id="canvas"></canvas>
+                    <p class="palco-aviso" id="palcoAviso">Câmera</p>
+                    <p class="aviso-grande" id="avisoGrande" hidden></p>
+                </div>
+                <div class="barra grande"><div class="barra-preenchida" id="barraGravando"></div></div>
+            </section>
+
+            <div class="coluna-lateral">
+                <section class="cartao" aria-label="Configuração">
+                    <h2>Configuração</h2>
+                    <label for="selSinal">Sinal:</label>
+                    <select id="selSinal" class="campo" disabled></select>
+                    <label for="numSeq">Quantas gravações:</label>
+                    <input id="numSeq" class="campo" type="number" min="1" max="60" value="20">
+                    <div class="controles">
+                        <button type="button" class="botao" id="btnCamera" disabled>Carregando…</button>
+                        <button type="button" class="botao" id="btnGravar" disabled>Começar a gravar</button>
+                        <button type="button" class="botao botao-claro" id="btnParar" disabled>Parar</button>
+                    </div>
+                </section>
+
+                <section class="cartao" aria-label="Andamento">
+                    <h2>Andamento</h2>
+                    <p class="status" id="status" role="status">Carregando…</p>
+                    <p id="contagem">Gravações deste sinal: —</p>
+                    <p id="tecFps">Quadros por segundo: —</p>
+                </section>
+
+                <section class="cartao" aria-label="Instruções">
+                    <h2>Como gravar</h2>
+                    <ul class="dicas">
+                        <li>Escolha o sinal e clique em <strong>Começar a gravar</strong>.</li>
+                        <li>Na contagem (3, 2, 1) fique em posição. Quando aparecer <strong>JÁ!</strong>, faça o sinal uma vez, com calma, e baixe as mãos.</li>
+                        <li>Varie um pouco a posição e a velocidade a cada gravação.</li>
+                        <li>Ao terminar o sinal, um arquivo <strong>.bin</strong> é baixado sozinho. <strong>Não feche a página no meio de um sinal.</strong></li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

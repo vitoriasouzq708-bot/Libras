@@ -1,0 +1,1015 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================
+   VARIÁVEIS E CONFIGURAÇÕES GERAIS
+========================================== */
+
+:root {
+    --cor-primaria: #f0f0f0;
+    --cor-secundaria: #171658;
+    --cor-terciaria: #ffffff;
+    --cor-quaternaria: #3533cb;
+    --cor-quintenaria: #d9d9d9;
+
+    --cor-texto: #62677d;
+    --cor-fundo: #f7f9ff;
+
+    --sombra: 0 10px 30px rgba(23, 22, 88, 0.08);
+    --transicao: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', Arial, sans-serif;
+    color: var(--cor-secundaria);
+    background: linear-gradient(180deg, #f7f9ff 0%, #ffffff 55%, #f5f7ff 100%);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 80% 5%, rgba(53, 51, 203, 0.10), transparent 30%),
+        radial-gradient(circle at 10% 30%, rgba(23, 22, 88, 0.05), transparent 25%);
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Foco visível para quem usa teclado */
+
+:focus-visible {
+    outline: 3px solid var(--cor-quaternaria);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* Link "pular para o conteúdo" */
+
+.pular-conteudo {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 2000;
+    background: var(--cor-secundaria);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: top 0.2s ease;
+}
+
+.pular-conteudo:focus {
+    top: 12px;
+}
+
+/* ==========================================
+   CABEÇALHO E NAVEGAÇÃO
+========================================== */
+
+.cabecalho {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(240, 240, 240, 0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 3px 15px rgba(23, 22, 88, 0.05);
+}
+
+.navegacao {
+    width: 100%;
+    min-height: 78px;
+    padding: 12px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    background-color: var(--cor-primaria);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    max-height: 52px;
+    max-width: 180px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 0;
+    margin: 0 0 0 auto;
+}
+
+.list li {
+    display: block;
+}
+
+.links {
+    display: inline-block;
+    color: var(--cor-secundaria);
+    padding: 12px 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: var(--transicao);
+    position: relative;
+}
+
+.links::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 10px;
+    width: 0;
+    height: 3px;
+    border-radius: 5px;
+    background: var(--cor-quaternaria);
+    transition: var(--transicao);
+}
+
+.links:hover,
+.links.active {
+    color: var(--cor-quaternaria);
+}
+
+.links:hover::after,
+.links.active::after {
+    width: calc(100% - 20px);
+}
+
+.links-login {
+    display: inline-block;
+    color: var(--cor-terciaria);
+    padding: 10px 25px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #171658, #3533cb);
+    transition: var(--transicao);
+}
+
+.links-login:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(53, 51, 203, 0.25);
+}
+
+/* BOTÃO DO MENU MOBILE */
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: #eef0ff;
+    color: var(--cor-secundaria);
+    font-size: 24px;
+    border-radius: 10px;
+    padding: 7px 12px;
+    transition: var(--transicao);
+}
+
+.menu-toggle:hover {
+    background: var(--cor-secundaria);
+    color: white;
+}
+
+/* ==========================================
+   SEÇÃO 1 - ALFABETO EM LIBRAS
+========================================== */
+
+.principal {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 75px 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.texto {
+    width: 100%;
+}
+
+.texto h1 {
+    color: var(--cor-secundaria);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.texto p {
+    color: var(--cor-texto);
+    font-size: 1rem;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.imagem {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.imagem img {
+    width: 100%;
+    max-width: 540px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 20px;
+    transition: var(--transicao);
+}
+
+.imagem img:hover {
+    transform: scale(1.02);
+}
+
+/* ==========================================
+   SEÇÃO 2 - INFORMAÇÕES SOBRE LIBRAS
+========================================== */
+
+.informacoes-libras {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 25px 25px 75px;
+}
+
+.card-destaque {
+    background: linear-gradient(135deg, #171658, #3533cb);
+    color: white;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 30px;
+    box-shadow: 0 15px 35px rgba(23, 22, 88, 0.16);
+}
+
+.card-destaque h2 {
+    color: white;
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.card-destaque p {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.98rem;
+    line-height: 1.9;
+    margin-bottom: 12px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Cards informativos (a classe .card também é usada nos vídeos) */
+
+.informacoes-libras .card {
+    background: white;
+    border: 1px solid var(--cor-quintenaria);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: var(--sombra);
+    transition: var(--transicao);
+}
+
+.informacoes-libras .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px rgba(23, 22, 88, 0.12);
+}
+
+.informacoes-libras .card h3 {
+    color: var(--cor-secundaria);
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.informacoes-libras .card p {
+    color: var(--cor-texto);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   SEÇÃO 3 - SAUDAÇÕES EM LIBRAS
+========================================== */
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 65px 25px 80px;
+}
+
+.hero {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 40px;
+}
+
+.hero-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #eef0ff, #ffffff);
+    font-size: 35px;
+    box-shadow: 0 12px 30px rgba(23, 22, 88, 0.1);
+}
+
+.eyebrow,
+.mini-titulo {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: var(--cor-quaternaria);
+}
+
+.hero h2 {
+    font-size: clamp(2.1rem, 5vw, 3.5rem);
+    line-height: 1.15;
+    margin: 10px 0 14px;
+    font-weight: 800;
+    color: var(--cor-secundaria);
+}
+
+.hero p {
+    font-size: 1rem;
+    color: #73798f;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   PESQUISA E FILTROS
+========================================== */
+
+.ferramentas {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--cor-quintenaria);
+    padding: 20px;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(23, 22, 88, 0.07);
+    margin-bottom: 42px;
+}
+
+.busca {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 17px;
+    border: 1px solid var(--cor-quintenaria);
+    border-radius: 15px;
+    background: white;
+    transition: var(--transicao);
+}
+
+.busca:focus-within {
+    border-color: var(--cor-quaternaria);
+    box-shadow: 0 0 0 3px rgba(53, 51, 203, 0.1);
+}
+
+.busca span {
+    font-size: 27px;
+    color: var(--cor-quaternaria);
+}
+
+.busca input {
+    width: 100%;
+    height: 50px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--cor-secundaria);
+}
+
+.busca input::placeholder {
+    color: #9aa0b5;
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.filtro {
+    border: 1px solid var(--cor-quintenaria);
+    background: white;
+    color: #73798f;
+    padding: 10px 17px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: var(--transicao);
+}
+
+.filtro:hover,
+.filtro.ativo {
+    background: var(--cor-secundaria);
+    border-color: var(--cor-secundaria);
+    color: white;
+}
+
+/* ==========================================
+   TÍTULO DA LISTA DE VÍDEOS
+========================================== */
+
+.titulo-lista {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.titulo-lista__h {
+    font-size: 1.65rem;
+    color: var(--cor-secundaria);
+    margin-top: 3px;
+}
+
+.contador {
+    background: #eef0ff;
+    color: var(--cor-quaternaria);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 9px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   GRID DOS VÍDEOS
+========================================== */
+
+.videos-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: start;
+}
+
+.videos-container .card {
+    background: white;
+    border: 1px solid var(--cor-quintenaria);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    transition: var(--transicao);
+    min-width: 0;
+}
+
+.videos-container .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(23, 22, 88, 0.13);
+}
+
+/* ==========================================
+   ÁREA DO VÍDEO
+========================================== */
+
+.video-area {
+    width: 100%;
+    height: 240px;
+    background: var(--cor-secundaria);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Mantém o corpo e as mãos do avatar visíveis */
+
+.videos-container .video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: var(--cor-secundaria);
+    cursor: pointer;
+}
+
+.badge {
+    position: absolute;
+    z-index: 2;
+    left: 12px;
+    top: 12px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--cor-secundaria);
+    font-size: 0.61rem;
+    font-weight: 800;
+    padding: 7px 10px;
+    border-radius: 8px;
+    letter-spacing: 0.6px;
+}
+
+/* BOTÃO CENTRAL DO VÍDEO */
+
+.play-centro {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 58px;
+    height: 58px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--cor-secundaria);
+    font-size: 21px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: var(--transicao);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.play-centro:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* QUANDO O VÍDEO ESTÁ TOCANDO */
+
+.videos-container .card.tocando .play-centro {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    box-shadow: none;
+}
+
+.videos-container .card.tocando .play-centro:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.videos-container .card.tocando .video-area {
+    box-shadow: inset 0 0 0 3px var(--cor-quaternaria);
+}
+
+.videos-container .card.tocando .btn-reproduzir {
+    background: var(--cor-secundaria);
+    color: white;
+}
+
+/* VÍDEO QUE NÃO CARREGOU */
+
+.video-erro {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.5;
+    background: var(--cor-secundaria);
+}
+
+.videos-container .card.com-erro .video-erro {
+    display: flex;
+}
+
+.videos-container .card.com-erro .play-centro {
+    display: none;
+}
+
+.videos-container .card.com-erro .btn-reproduzir {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* ==========================================
+   INFORMAÇÕES DOS CARDS DE VÍDEO
+========================================== */
+
+.card-info {
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.rotulo {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #9298ae;
+}
+
+.videos-container .card h4 {
+    font-size: 1.05rem;
+    color: var(--cor-secundaria);
+    margin-top: 4px;
+    font-weight: 700;
+}
+
+.btn-reproduzir {
+    white-space: nowrap;
+    border: 0;
+    background: #eef0ff;
+    color: var(--cor-quaternaria);
+    padding: 11px 14px;
+    border-radius: 11px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    transition: var(--transicao);
+}
+
+.btn-reproduzir:hover {
+    background: var(--cor-secundaria);
+    color: white;
+}
+
+/* ==========================================
+   MENSAGEM SEM RESULTADOS
+========================================== */
+
+.sem-resultados {
+    text-align: center;
+    padding: 50px 20px;
+    color: #73798f;
+}
+
+.sem-resultados span {
+    font-size: 48px;
+    color: var(--cor-quaternaria);
+}
+
+.sem-resultados p {
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.sem-resultados small {
+    display: block;
+    margin-top: 7px;
+    font-weight: 400;
+}
+
+.limpar-filtros {
+    margin-top: 20px;
+    border: 0;
+    background: var(--cor-secundaria);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: var(--transicao);
+}
+
+.limpar-filtros:hover {
+    background: var(--cor-quaternaria);
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   BOTÃO VOLTAR AO TOPO
+========================================== */
+
+.topo {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 900;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #171658, #3533cb);
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(23, 22, 88, 0.3);
+    transition: var(--transicao);
+}
+
+.topo:hover {
+    transform: translateY(-4px);
+}
+
+/* ==========================================
+   RODAPÉ
+========================================== */
+
+.rodape {
+    text-align: center;
+    padding: 28px 20px;
+    color: #858ba3;
+    font-size: 0.78rem;
+    border-top: 1px solid var(--cor-quintenaria);
+    background: rgba(240, 240, 240, 0.5);
+}
+
+.rodape span {
+    color: var(--cor-quaternaria);
+    margin: 0 5px;
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 900px) {
+
+    .list {
+        gap: 15px;
+    }
+
+    .links {
+        padding: 10px 8px;
+        font-size: 0.9rem;
+    }
+
+    .principal {
+        gap: 30px;
+        padding: 55px 25px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .videos-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .video-area {
+        height: 230px;
+    }
+}
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 650px) {
+
+    .navegacao {
+        min-height: 68px;
+        padding: 8px 18px;
+    }
+
+    .logo {
+        max-height: 45px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .list {
+        display: none;
+        position: absolute;
+        left: 15px;
+        right: 15px;
+        top: 72px;
+        background: white;
+        padding: 15px;
+        border: 1px solid var(--cor-quintenaria);
+        border-radius: 18px;
+        box-shadow: 0 15px 35px rgba(23, 22, 88, 0.13);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin: 0;
+    }
+
+    .list.aberto {
+        display: flex;
+    }
+
+    .list li {
+        width: 100%;
+    }
+
+    .links,
+    .links-login {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 12px;
+        margin: 0;
+    }
+
+    .links::after {
+        display: none;
+    }
+
+    .principal {
+        grid-template-columns: 1fr;
+        padding: 40px 18px;
+        gap: 28px;
+    }
+
+    .texto h1 {
+        font-size: 2rem;
+    }
+
+    .texto p {
+        font-size: 0.93rem;
+    }
+
+    .imagem img {
+        max-width: 450px;
+    }
+
+    .informacoes-libras {
+        padding: 20px 18px 45px;
+    }
+
+    .card-destaque {
+        padding: 27px 21px;
+        border-radius: 18px;
+    }
+
+    .card-destaque h2 {
+        font-size: 1.5rem;
+    }
+
+    .card-destaque p {
+        font-size: 0.9rem;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .informacoes-libras .card {
+        padding: 23px;
+    }
+
+    .container {
+        padding: 40px 17px 55px;
+    }
+
+    .hero {
+        margin-bottom: 30px;
+    }
+
+    .hero h2 {
+        font-size: 2.1rem;
+    }
+
+    .hero p {
+        font-size: 0.9rem;
+    }
+
+    .ferramentas {
+        padding: 15px;
+        margin-bottom: 30px;
+    }
+
+    .filtros {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 5px;
+    }
+
+    .filtro {
+        flex-shrink: 0;
+    }
+
+    .titulo-lista {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .titulo-lista__h {
+        font-size: 1.3rem;
+    }
+
+    .contador {
+        font-size: 0.7rem;
+        padding: 7px 10px;
+    }
+
+    .videos-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .videos-container .card {
+        max-width: 450px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .video-area {
+        height: 250px;
+    }
+
+    .card-info {
+        padding: 15px;
+    }
+
+    .topo {
+        right: 14px;
+        bottom: 14px;
+    }
+
+    .rodape {
+        padding: 22px 15px;
+    }
+}
+
+/* ==========================================
+   CELULARES PEQUENOS
+========================================== */
+
+@media (max-width: 380px) {
+
+    .texto h1 {
+        font-size: 1.75rem;
+    }
+
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+
+    .titulo-lista {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .video-area {
+        height: 220px;
+    }
+
+    .btn-reproduzir {
+        padding: 9px 10px;
+        font-size: 0.65rem;
+    }
+}
+
+/* ==========================================
+   MOVIMENTO REDUZIDO
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
